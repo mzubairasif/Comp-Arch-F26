@@ -1,0 +1,42 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
+| Date         : Thu Nov 26 10:33:03 2026
+| Host         : Zubi-PC running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file reports/utilization_hier.rpt
+| Design       : TopLevelProcessor
+| Device       : 7a35tcpg236-1
+| Design State : Routed
+-------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------+-------------------+------------+------------+---------+------+------+--------+--------+------------+
+|        Instance       |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------+-------------------+------------+------------+---------+------+------+--------+--------+------------+
+| TopLevelProcessor     |             (top) |       2716 |       2716 |       0 |    0 | 5164 |      0 |      0 |          0 |
+|   (TopLevelProcessor) |             (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   alu_src_mux         |              mux2 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   branch_adder_inst   |       branchAdder |         25 |         25 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   btn_debouncer_inst  |         debouncer |          6 |          6 |       0 |    0 |   19 |      0 |      0 |          0 |
+|   clk_div_inst        |     clock_divider |          7 |          7 |       0 |    0 |    9 |      0 |      0 |          0 |
+|   dmem_inst           |        DataMemory |       1305 |       1305 |       0 |    0 | 4096 |      0 |      0 |          0 |
+|   imem_inst           | instructionMemory |         39 |         39 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   led_inst            |     led_interface |          0 |          0 |       0 |    0 |   16 |      0 |      0 |          0 |
+|   link_wb_mux         |            mux2_0 |         25 |         25 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   mem_to_reg_mux      |            mux2_1 |          8 |          8 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   pc_adder_inst       |           pcAdder |          1 |          1 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   pc_inst             |    ProgramCounter |        515 |        515 |       0 |    0 |   32 |      0 |      0 |          0 |
+|   pc_jalr_mux         |            mux2_2 |         31 |         31 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   rf_inst             |      RegisterFile |        759 |        759 |       0 |    0 |  992 |      0 |      0 |          0 |
++-----------------------+-------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

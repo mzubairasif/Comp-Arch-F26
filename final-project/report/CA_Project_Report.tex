@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{navy}{RGB}{15, 23, 42}
+\definecolor{accent}{RGB}{37, 99, 235}
+\definecolor{codebg}{RGB}{248, 250, 252}
+\definecolor{codeframe}{RGB}{203, 213, 225}
+
+\hypersetup{colorlinks=true, linkcolor=navy, urlcolor=accent}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{gray},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  xleftmargin=1.5em
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small EE/CE 321L/371L --- Computer Architecture Lab}
+\rhead{\small Single-Cycle RV32I Processor Project}
+\cfoot{\small\thepage}
+
+\begin{document}
+
+% ========================== TITLE PAGE ==========================
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Large \textbf{HABIB UNIVERSITY}}\\[0.3cm]
+{\large Dhanani School of Science and Engineering}\\[0.2cm]
+{\large EE/CE 321L/371L --- Computer Architecture Lab (Fall 2026)}\\[1.8cm]
+
+\rule{\linewidth}{1.5pt}\\[0.5cm]
+{\Huge \textbf{Single-Cycle RV32I RISC-V Processor Design, Extension, and FPGA Implementation}}\\[0.4cm]
+\rule{\linewidth}{1.5pt}\\[1.2cm]
+
+{\large \textbf{Course Project Final Report}}\\[0.3cm]
+{\normalsize Integration of Lab 10 FSM, Four RV32I ISA Extensions (\texttt{LUI}, \texttt{BLT}, \texttt{ANDI}, and Bonus \texttt{BGE}),\\
+and Iterative Bubble Sort on Digilent Basys-3 FPGA}\\[2.2cm]
+
+\begin{tabular}{ll}
+\toprule
+\textbf{Student Name} & \textbf{Student ID} \\
+\midrule
+Muhammad Zubair Asif & \texttt{ma11925} \\
+Muhammad Khan & \texttt{mk11071} \\
+\bottomrule
+\end{tabular}\\[1.2cm]
+
+\begin{tabular}{ll}
+\textbf{Section:} & T1 \\
+\textbf{Target Hardware:} & Digilent Basys-3 (Xilinx Artix-7 \texttt{xc7a35tcpg236-1}) \\
+\textbf{Toolchain:} & Xilinx Vivado 2020.1 (Synthesis, Place \& Route, \texttt{xsim}) \\
+\textbf{Operating Clock:} & 1.00 MHz (derived from 100 MHz board oscillator) \\
+\textbf{Submission Date:} & December 1, 2026 \\
+\bottomrule
+\end{tabular}
+\vfill
+\end{titlepage}
+
+% ========================== TABLE OF CONTENTS ==========================
+\tableofcontents
+\newpage
+
+% ========================== 1. INTRODUCTION ==========================
+\section{Introduction}
+In this project, we designed, integrated, extended, and deployed a complete single-cycle 32-bit RISC-V (\textbf{RV32I}) processor on a Digilent Basys-3 FPGA (\texttt{xc7a35tcpg236-1}). Over the preceding laboratory sessions, individual datapath and control components---including the Arithmetic Logic Unit (ALU), Register File, Data Memory with Memory-Mapped I/O (MMIO) Address Decoder, Main Control and ALU Control Units, and Instruction Memory---were designed and verified independently. In Lab 11, these modules were integrated with the Program Counter (\texttt{ProgramCounter}), sequential and branch target adders (\texttt{pcAdder}, \texttt{branchAdder}), multiplexers (\texttt{mux2}), and Immediate Generator (\texttt{immGen}) inside \texttt{TopLevelProcessor.v}.
+
+To ensure full compliance with the Course Project specification, the processor was cleanly rebuilt from first principles around a \textbf{1 MHz processor clock} (divided from the 100 MHz Basys-3 crystal oscillator via an 8-bit counter in \texttt{clock\_divider.v}), a 10 ms debounced push-button interface (\texttt{debouncer.v}), and a unified MMIO address map matching Lab 8 and Lab 10. All timing delays are implemented strictly in RISC-V assembly delay loops without artificial hardware delay blocks.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Hardware Modules Integrated in \texttt{TopLevelProcessor.v}}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Module} & \textbf{Instance(s)} & \textbf{Primary Function} \\
+\midrule
+\texttt{clock\_divider.v} & \texttt{clk\_div\_inst} & Divides 100 MHz board clock by 100 (\texttt{HALF\_PERIOD=50}) to 1 MHz \\
+\texttt{debouncer.v} & \texttt{btn\_debouncer\_inst} & 2-FF synchronizer + 10 ms counter (\texttt{DEBOUNCE\_LIMIT=10000}) on \texttt{btnC} \\
+\texttt{ProgramCounter.v} & \texttt{pc\_inst} & 32-bit synchronous PC register updated on \texttt{posedge clk\_1mhz} \\
+\texttt{pcAdder.v} & \texttt{pc\_adder\_inst} & Combinational \texttt{PC + 4} sequential next-address computation \\
+\texttt{branchAdder.v} & \texttt{branch\_adder\_inst} & Computes \texttt{PC + (immExt << 1)} for B-type and J-type targets \\
+\texttt{instructionMemory.v} & \texttt{imem\_inst} & 256 $\times$ 32-bit ROM initialized from \texttt{program.mem} via \texttt{\$readmemh} \\
+\texttt{RegisterFile.v} & \texttt{rf\_inst} & 32 $\times$ 32-bit architectural registers (\texttt{x0} hardwired to 0) \\
+\texttt{immGen.v} & \texttt{imm\_gen\_inst} & Extracts and sign-extends I, S, B, U (\texttt{LUI}), and J immediates \\
+\texttt{MainControl.v} & \texttt{main\_ctrl\_inst} & Decodes \texttt{opcode[6:0]} into 9 control lines and \texttt{ALUOp[1:0]} \\
+\texttt{ALUControl.v} & \texttt{alu\_ctrl\_inst} & Decodes \texttt{ALUOp}, \texttt{funct3}, \texttt{funct7[5]} into \texttt{ALUControl[3:0]} \\
+\texttt{ALU.v} & \texttt{alu\_inst} & Executes ADD, SUB, AND, OR, XOR, SLL, SRL, and signed SLT \\
+\texttt{AddressDecoder.v} & \texttt{addr\_dec\_inst} & Routes \texttt{alu\_result} to RAM (\texttt{0x000--0x1FF}) or MMIO (\texttt{0x200/300/304}) \\
+\texttt{DataMemory.v} & \texttt{dmem\_inst} & 128 $\times$ 32-bit (512-byte) RAM for arrays and downward stack \\
+\texttt{led\_interface.v} & \texttt{led\_inst} & 16-bit write-only LED output register mapped at \texttt{0x200} \\
+\texttt{switch\_interface.v} & \texttt{sw\_inst, rst\_btn\_inst} & Zero-extends 16-bit switches (\texttt{0x300}) and \texttt{btnC} (\texttt{0x304}) \\
+\texttt{mux2.v} & 5 datapath instances & Parameterized 32-bit 2-to-1 multiplexers across Fetch/Execute/WB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ========================== 2. TASK 1 ==========================
+\section{Task 1: Execution of Lab 10 FSM Assembly Program}
+Task 1 integrates the state-based countdown Finite State Machine (FSM) from Lab 10 (\texttt{asm/task1\_fsm.s}) onto the integrated single-cycle RV32I processor using strictly the base instruction subset (\texttt{ADDI}, \texttt{SLL}, \texttt{LW}, \texttt{SW}, \texttt{BEQ}, \texttt{BNE}, \texttt{JAL}, \texttt{JALR}).
+
+\subsection{Steps Taken}
+\begin{enumerate}
+    \item \textbf{Unified Memory-Mapped I/O Alignment:} Aligned \texttt{AddressDecoder.v} with Lab 10 addresses: \texttt{0x000--0x1FF} for Data Memory (\texttt{sp = 508 = 0x1FC}), \texttt{0x200} (512) for LEDs, \texttt{0x300} (768) for slide switches, and \texttt{0x304} (772) for the debounced reset push-button (\texttt{btnC}).
+    \item \textbf{1 MHz Software Delay Calibration:} Replaced the 10 MHz constant with a 1 MHz assembly delay loop. Using only base instructions, \texttt{delay} loads \texttt{t0 = 244} and shifts left by \texttt{t2 = 10} (\texttt{sll t0, t0, t2}), yielding $244 \times 1024 = 249{,}856$ iterations. With 4 instructions per iteration (\texttt{lw}, \texttt{bnez}, \texttt{addi}, \texttt{bnez}), each step consumes $\approx 999{,}424$ cycles ($\approx 1.00\text{ s}$ at 1 MHz).
+    \item \textbf{Stack-Based Subroutine Execution:} In \texttt{s\_wait}, the processor clears the LEDs and polls \texttt{0x304} and \texttt{0x300}. Once a non-zero switch value is read into \texttt{a0}, the FSM enters \texttt{s\_count} (\texttt{s4 = 1}) and executes \texttt{jal ra, countdown}. The \texttt{countdown} subroutine allocates a 16-byte stack frame (\texttt{addi sp, sp, -16}), preserves \texttt{ra} and \texttt{s0}, displays the count on LEDs, invokes nested \texttt{jal ra, delay}, ignores subsequent switch changes, and restores \texttt{sp} upon completion or immediate \texttt{btnC} abort.
+    \item \textbf{Assembling and Simulation Verification:} Assembled \texttt{task1\_fsm.s} into 43 machine-code words (\texttt{task1\_fsm.mem}) and verified in Vivado \texttt{xsim} using \texttt{tb\_task1\_fsm.v}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/waveform_task1_fsm.png}
+\caption{Vivado \texttt{xsim} simulation waveform for Task 1 confirming countdown \texttt{4->3->2->1->0} (ignoring mid-countdown switch changes), stack frame allocation/restoration (\texttt{sp: 508->492->508}), and immediate \texttt{btnC} reset abort during countdown from 7.}
+\end{figure}
+
+% ========================== 3. TASK 2A ==========================
+\section{Task 2a: New Instruction Extensions and Hardware Analysis}
+To fulfill the project requirement of implementing three new RV32I instructions---plus a fourth instruction for the \textbf{+10\% bonus}---we extended the base single-cycle processor with \textbf{\texttt{LUI}}, \textbf{\texttt{BLT}}, \textbf{\texttt{ANDI}}, and bonus \textbf{\texttt{BGE}}. Each instruction was implemented cleanly across the modular decode, ALU, and datapath hierarchy without hardcoding instruction behavior in the top module.
+
+\subsection{Implemented Instructions and Datapath Modifications}
+\begin{enumerate}
+    \item \textbf{\texttt{LUI} (Load Upper Immediate, U-type, \texttt{opcode = 7'b0110111}):} Places a 20-bit immediate into bits \texttt{[31:12]} of destination register \texttt{rd} with bits \texttt{[11:0]} zero-filled.
+    \begin{itemize}
+        \item \emph{Modified Modules:} \texttt{immGen.v} (added U-type case), \texttt{MainControl.v} (added \texttt{Lui} output signal), and \texttt{TopLevelProcessor.v} (added \texttt{lui\_wb\_mux} in the Write-Back stage).
+    \end{itemize}
+    \item \textbf{\texttt{BLT} (Branch if Less Than, Signed, B-type, \texttt{opcode = 7'b1100011}, \texttt{funct3 = 3'b100}):} Branches to \texttt{PC + (imm << 1)} when \texttt{\$signed(rs1) < \$signed(rs2)}.
+    \begin{itemize}
+        \item \emph{Modified Modules:} \texttt{ALUControl.v} (mapped \texttt{ALUOp = 2'b01, funct3 = 3'b100} to \texttt{4'b0111}), \texttt{ALU.v} (added signed \texttt{SLT} operation \texttt{4'b0111}), and \texttt{TopLevelProcessor.v} (set \texttt{branch\_taken = alu\_result[0]}).
+    \end{itemize}
+    \item \textbf{\texttt{ANDI} (Bitwise AND Immediate, I-type, \texttt{opcode = 7'b0010011}, \texttt{funct3 = 3'b111}):} Computes \texttt{rd = rs1 \& sign\_ext(imm[11:0])}, used for masking 4-bit switch inputs on Basys-3.
+    \begin{itemize}
+        \item \emph{Modified Modules:} \texttt{MainControl.v} (updated I-type ALU \texttt{ALUOp} from \texttt{2'b00} to \texttt{2'b11}) and \texttt{ALUControl.v} (added \texttt{ALUOp = 2'b11} decoding \texttt{funct3 = 3'b111} to \texttt{4'b0000} AND, reusing the ALU's existing AND gate and \texttt{ALUSrc} path).
+    \end{itemize}
+    \item \textbf{\texttt{BGE} (Branch if Greater or Equal, Signed --- Bonus Instruction 4, \texttt{funct3 = 3'b101}):} Branches when \texttt{\$signed(rs1) >= \$signed(rs2)}, cleanly reusing the ALU's signed \texttt{SLT} comparator by taking \texttt{\textasciitilde alu\_result[0]}.
+    \begin{itemize}
+        \item \emph{Modified Modules:} \texttt{ALUControl.v} (mapped \texttt{funct3 = 3'b101} alongside \texttt{3'b100} to \texttt{4'b0111}) and \texttt{TopLevelProcessor.v} (added \texttt{3'b101: branch\_taken = \textasciitilde alu\_result[0];}).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Relevant Verilog Code Snippets (Modified Modules Only)}
+\begin{lstlisting}[language=Verilog,caption={Immediate Generation (\texttt{immGen.v}) and ALU Signed Comparison (\texttt{ALU.v})}]
+// immGen.v: U-type immediate extraction for LUI
+7'b0110111: immExt = {instruction[31:12], 12'd0};
+
+// ALU.v: Signed comparison (SLT) supporting BLT and BGE
+4'b0111: ALUResult = ($signed(A) < $signed(B)) ? 32'd1 : 32'd0;
+\end{lstlisting}
+
+\begin{lstlisting}[language=Verilog,caption={Control Path (\texttt{MainControl.v}, \texttt{ALUControl.v}) and Branch/WB Routing (\texttt{TopLevelProcessor.v})}]
+// MainControl.v: I-type ALU decoding (ADDI/ANDI) and LUI control
+7'b0010011: begin RegWrite = 1'b1; ALUSrc = 1'b1; ALUOp = 2'b11; end
+7'b0110111: begin RegWrite = 1'b1; Lui    = 1'b1; end
+
+// ALUControl.v: Branch SLT (BLT/BGE) and I-type ALU (ADDI/ANDI)
+2'b01: case (funct3)
+    3'b100, 3'b101: ALUControl = 4'b0111; // SLT for BLT and BGE
+    default:        ALUControl = 4'b0110; // SUB for BEQ and BNE
+endcase
+2'b11: case (funct3)
+    3'b000: ALUControl = 4'b0010; // ADDI
+    3'b111: ALUControl = 4'b0000; // ANDI
+    default: ALUControl = 4'b0010;
+endcase
+
+// TopLevelProcessor.v: Branch condition evaluation and LUI write-back mux
+always @(*) begin
+    case (instruction[14:12])
+        3'b000: branch_taken = alu_zero;       // BEQ
+        3'b001: branch_taken = ~alu_zero;      // BNE
+        3'b100: branch_taken = alu_result[0];  // BLT
+        3'b101: branch_taken = ~alu_result[0]; // BGE (Bonus)
+        default: branch_taken = 1'b0;
+    endcase
+end
+mux2 #(.WIDTH(32)) lui_wb_mux (.in0(wb_mem_or_alu), .in1(immExt), .sel(Lui), .out(wb_lui_or_data));
+\end{lstlisting}
+
+\subsection{Control Signal Summary}
+\begin{table}[H]
+\centering
+\caption{Main Control and ALU Control Signals for Added Instructions}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Instr.} & \textbf{Opcode} & \textbf{funct3} & \textbf{RegWrite} & \textbf{ALUSrc} & \textbf{Branch} & \textbf{Lui} & \textbf{ALUOp} & \textbf{ALUControl} & \textbf{Branch Cond.} \\
+\midrule
+\texttt{LUI}  & \texttt{0110111} & --- & 1 & 0 & 0 & \textbf{1} & \texttt{00} & --- & --- \\
+\texttt{BLT}  & \texttt{1100011} & \texttt{100} & 0 & 0 & \textbf{1} & 0 & \texttt{01} & \texttt{0111} (SLT) & \texttt{alu\_result[0]} \\
+\texttt{ANDI} & \texttt{0010011} & \texttt{111} & 1 & \textbf{1} & 0 & 0 & \textbf{\texttt{11}} & \texttt{0000} (AND) & --- \\
+\texttt{BGE}  & \texttt{1100011} & \texttt{101} & 0 & 0 & \textbf{1} & 0 & \texttt{01} & \texttt{0111} (SLT) & \texttt{\textasciitilde alu\_result[0]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Datapath Block Diagram, RTL Schematic, and Verification Waveform}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/datapath_block_diagram.png}
+\caption{Complete single-cycle RV32I processor datapath block diagram highlighting the hardware paths added for \texttt{LUI}, \texttt{BLT}, \texttt{ANDI}, and bonus \texttt{BGE}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/rtl_schematic.png}
+\caption{Hierarchical RTL schematic of \texttt{TopLevelProcessor} targeting the Basys-3 Artix-7 FPGA.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/waveform_new_instructions.png}
+\caption{Vivado \texttt{xsim} unit verification waveform (\texttt{tb\_new\_instructions.v}) validating \texttt{LUI} (\texttt{t0 = 0x12345000}), \texttt{ANDI}, \texttt{BLT} (including signed negative operands), and \texttt{BGE} (\texttt{s0 = 0x1F}, \texttt{LED = 0x00AA}).}
+\end{figure}
+
+\subsection{Vivado Implementation Summary Reports (Area, Timing, Power)}
+Post-implementation reports generated by Xilinx Vivado 2020.1 (\texttt{xc7a35tcpg236-1}) confirm \textbf{0 Errors, 0 Critical Warnings, 0 Warnings, and 0 Inferred Latches}.
+
+\begin{table}[H]
+\centering
+\caption{Post-Implementation Utilization, Timing, and Power Summary (\texttt{xc7a35tcpg236-1})}
+\small
+\begin{tabular}{llrlllr}
+\toprule
+\multicolumn{3}{c}{\textbf{Resource Utilization (Area)}} & \multicolumn{4}{c}{\textbf{Timing (STA) \& Power Summary}} \\
+\midrule
+\textbf{Resource} & \textbf{Used / Avail.} & \textbf{Util.\%} & \textbf{Metric} & \textbf{Domain / Scope} & \textbf{Value} & \textbf{Status} \\
+\midrule
+Slice LUTs & 2,716 / 20,800 & 13.06\% & WNS (Setup) & \texttt{sys\_clk\_pin} (100 MHz) & +7.742 ns & MET \\
+Slice Registers (FFs) & 5,164 / 41,600 & 12.41\% & WNS (Setup) & \texttt{clk\_1mhz} (1.00 MHz) & +962.086 ns & MET \\
+Register as Latch & 0 / 41,600 & 0.00\% & Critical Path & \texttt{pc\_reg[11]} $\rightarrow$ \texttt{rf[11][9]} & 37.752 ns (17 lvl) & $F_{\max}=26.38\text{ MHz}$ \\
+F7 / F8 Muxes & 432 / 8 & 2.65\% / 0.10\% & WHS (Hold) & Design-wide (10,283 ends) & +0.188 ns & MET \\
+Bonded IOBs & 35 / 106 & 33.02\% & Total Power & 0.001 W Dyn. + 0.072 W Stat. & 0.072 W (25.4\textdegree C) & Clean DRC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ========================== 4. TASK 2B ==========================
+\section{Task 2b: Execution of Iterative Bubble Sort Program on FPGA}
+To demonstrate all four newly implemented instructions together with proper stack management and live Basys-3 MMIO interaction, we designed an iterative \textbf{Bubble Sort} program (\texttt{asm/task2\_bubblesort.s}, 105 instructions).
+
+\subsection{Steps Taken}
+\begin{enumerate}
+    \item \textbf{Reliable Capture-and-Sort Input Flow:} After hardware reset, the processor clears LEDs and waits for a \texttt{btnC} (\texttt{0x304}) press-and-release. Upon release, it reads \texttt{sw[15:0]} (\texttt{0x300}) and executes \texttt{andi s0, t0, 15} (\textbf{\texttt{ANDI}}) to isolate the 4-bit input \texttt{sw[3:0]} ($0\text{--}15$). If non-zero, it initializes a 6-element unsorted array in RAM at \texttt{0x000--0x014}: \texttt{[13, 4, 15, 2, 9, sw[3:0]]}.
+    \item \textbf{Nested Stack Subroutines with \texttt{BLT} and \texttt{BGE}:} \texttt{\_start} invokes \texttt{jal ra, bubble\_sort} with \texttt{a0 = 0} and \texttt{a1 = 6}. \texttt{bubble\_sort} allocates a 24-byte stack frame (\texttt{ra, s0--s3}), uses \textbf{\texttt{BGE}} for loop exit conditions (\texttt{i >= n-1} and \texttt{j >= n-1-i}), and uses \textbf{\texttt{BLT}} (\texttt{blt t5, t4, do\_swap}) to compare adjacent elements. When a swap is needed, it calls nested subroutine \texttt{jal ra, swap\_pair}, which allocates a 16-byte stack frame and swaps the pair in RAM.
+    \item \textbf{1 MHz Delay Using \texttt{LUI} and Live Re-Sort:} After sorting, \texttt{display\_loop} uses \textbf{\texttt{BGE}} (\texttt{bge s4, s5, display\_blank}) to cycle the sorted array onto \texttt{led[15:0]} (\texttt{0x200}) with a $\approx 1.00\text{ s}$ pause per element. Inside \texttt{delay}, \textbf{\texttt{LUI}} loads the upper delay constant (\texttt{lui t0, 0x0003D; addi t0, t0, 144} = $250{,}000$ iterations $\times 4\text{ cycles} = 1{,}000{,}000\text{ cycles} = 1.00\text{ s}$ at 1 MHz) while polling \texttt{btnC}. Pressing \texttt{btnC} at any time immediately captures a new switch value and re-sorts, or clears LEDs if \texttt{sw[3:0] = 0}.
+    \item \textbf{Simulation and Basys-3 FPGA Verification:} Verified in \texttt{xsim} (\texttt{tb\_task2\_bubblesort.v}) across three consecutive input sequences (\texttt{0x00F6 -> 6}, \texttt{0x00A1 -> 1}, and \texttt{0x0000 -> clear}), then synthesized and programmed onto the Basys-3 board where live sorted sequences were observed on the on-board LEDs.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/waveform_task2_bubblesort.png}
+\caption{Vivado \texttt{xsim} waveform for Task 2b showing \texttt{btnC} press-release capturing \texttt{sw=0x00F6} (\texttt{ANDI->6}) to output \texttt{[2,4,6,9,13,15]}, re-sorting on \texttt{sw=0x00A1} (\texttt{ANDI->1}) to output \texttt{[1,2,4,9,13,15]}, and clearing LEDs on \texttt{sw=0}.}
+\end{figure}
+
+% ========================== 5. CONCLUSION ==========================
+\section{Conclusion}
+In this project, we successfully designed, integrated, extended, and deployed a single-cycle RV32I RISC-V processor on a Digilent Basys-3 Artix-7 FPGA. Starting from modular RTL components, we unified the MMIO memory map, calibrated a 1 MHz processor clock, executed the Lab 10 countdown FSM (Task 1), and extended the ISA with \textbf{four additional instructions}---\texttt{LUI}, \texttt{BLT}, \texttt{ANDI}, and bonus \texttt{BGE}---verified individually and through an iterative, stack-based Bubble Sort application (Task 2a/2b). Post-implementation Vivado reports confirmed clean synthesis and routing with 0 errors, 0 critical warnings, 0 inferred latches, 0.072 W total on-chip power, and positive timing slack across both the 100 MHz system clock (+7.742 ns) and 1 MHz processor clock (+962.086 ns).
+
+\end{document}
