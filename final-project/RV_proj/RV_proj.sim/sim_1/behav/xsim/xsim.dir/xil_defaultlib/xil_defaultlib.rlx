@@ -1,0 +1,22 @@
+0.7
+2020.1
+May 27 2020
+20:09:33
+C:/Users/Zubi/Desktop/CA project/RV_proj/RV_proj.sim/sim_1/behav/xsim/glbl.v,1590624368,verilog,,,,glbl,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/ALU.v,1795607387,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/ALUControl.v,,ALU,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/ALUControl.v,1795621831,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/AddressDecoder.v,,ALUControl,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/AddressDecoder.v,1795606280,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/DataMemory.v,,AddressDecoder,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/DataMemory.v,1795606278,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/MainControl.v,,DataMemory,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/MainControl.v,1795607759,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/ProgramCounter.v,,MainControl,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/ProgramCounter.v,1795606080,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/RegisterFile.v,,ProgramCounter,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/RegisterFile.v,1795606090,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/branchAdder.v,,RegisterFile,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/TopLevelProcessor.v,1795621834,verilog,,,,TopLevelProcessor,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/branchAdder.v,1795606083,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/clock_divider.v,,branchAdder,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/clock_divider.v,1795606282,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/debouncer.v,,clock_divider,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/debouncer.v,1795606283,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/immGen.v,,debouncer,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/immGen.v,1795607110,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/instructionMemory.v,,immGen,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/instructionMemory.v,1795606088,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/led_interface.v,,instructionMemory,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/led_interface.v,1795606284,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/mux2.v,,led_interface,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/mux2.v,1795606085,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/pcAdder.v,,mux2,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/pcAdder.v,1795606082,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/switch_interface.v,,pcAdder,,,,,,,,
+C:/Users/Zubi/Desktop/CA project/riscv_project/src/switch_interface.v,1795606286,verilog,,C:/Users/Zubi/Desktop/CA project/riscv_project/src/TopLevelProcessor.v,,switch_interface,,,,,,,,

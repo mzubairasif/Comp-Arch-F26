@@ -1,0 +1,241 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
+| Date         : Thu Nov 26 09:31:01 2026
+| Host         : Zubi-PC running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file TopLevelProcessor_control_sets_placed.rpt
+| Design       : TopLevelProcessor
+| Device       : xc7a35t
+----------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |   163 |
+|    Minimum number of control sets                        |   163 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    12 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |   163 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |   162 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               0 |            0 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              60 |           26 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |            5104 |         2144 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+-----------------------------------+---------------------------------------+------------------+----------------+--------------+
+|  Clock Signal  |           Enable Signal           |            Set/Reset Signal           | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+-----------------------------------+---------------------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG |                                   | btnU_IBUF                             |                2 |              9 |         4.50 |
+|  clk_1mhz_BUFG |                                   | btn_debouncer_inst/counter[0]_i_1_n_0 |                4 |             16 |         4.00 |
+|  clk_1mhz_BUFG | pc_inst/leds[15]_i_2_0[0]         | btnU_IBUF                             |                6 |             16 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/E[0]                      | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[27][31]_i_3_3[0]      | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[2][31]_i_2_0[0]       | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_2[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_9[0]       | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[27][31]_i_3_0[0]      | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[35][31]_i_2_1[0]      | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_1[0]       | btnU_IBUF                             |                7 |             32 |         4.57 |
+|  clk_1mhz_BUFG | pc_inst/mem[15][31]_i_4_1[0]      | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem[35][31]_i_2_0[0]      | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[47][31]_i_2_2[0]      | btnU_IBUF                             |               19 |             32 |         1.68 |
+|  clk_1mhz_BUFG | pc_inst/mem[27][31]_i_3_4[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[47][31]_i_2_3[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[23][31]_i_3_0[0]      | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_2[0]       | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem[27][31]_i_3_2[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_10[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_5[0]       | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_3[0]      | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/mem[47][31]_i_2_4[0]      | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_4[0]       | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[29][31]_i_2_1[0]      | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[16][31]_i_2_0[0]      | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_7[0]       | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_8[0]       | btnU_IBUF                             |                8 |             32 |         4.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_1[0]      | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem[103][31]_i_2_0[0]     | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[29][31]_i_2_2[0]      | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_5[0]      | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_6[0]      | btnU_IBUF                             |               22 |             32 |         1.45 |
+|  clk_1mhz_BUFG | pc_inst/mem[29][31]_i_2_0[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_2_0[0]       | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[31][31]_i_2_0[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[35][31]_i_2_2[0]      | btnU_IBUF                             |                7 |             32 |         4.57 |
+|  clk_1mhz_BUFG | pc_inst/mem[15][31]_i_4_2[0]      | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_0[0]      | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[30][31]_i_2_4[0]      | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[47][31]_i_2_0[0]      | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[47][31]_i_2_1[0]      | btnU_IBUF                             |               18 |             32 |         1.78 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_6[0]       | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem[27][31]_i_3_1[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[15][31]_i_4_0[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[15][31]_i_4_3[0]      | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[15][31]_i_4_4[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_0[0]       | btnU_IBUF                             |                8 |             32 |         4.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[1][31]_i_3_3[0]       | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[4][31]_i_2_4[0]       | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[4][31]_i_2_1[0]       | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[79][31]_i_2_0[0]      | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_5_0[0]   | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[81][31]_i_2_0[0]      | btnU_IBUF                             |                8 |             32 |         4.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_2_0[0]       | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_1[0]   | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_3_2[0]       | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[65][31]_i_2_0[0]      | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_2[0]   | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_7[0]   | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[73][31]_i_2_0[0]      | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_8[0]   | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_3[0]   | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_4[0]   | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_3_3[0]       | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_8[0]   | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_5_2[0]   | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_0[0]   | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[64][31]_i_2_0[0]      | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem[51][31]_i_2_4[0]      | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_2_2[0]       | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_3[0]   | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/mem[98][31]_i_2_2[0]      | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[99][31]_i_2_0[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_3_1[0]       | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_4_0[0]   | btnU_IBUF                             |                8 |             32 |         4.00 |
+|  clk_1mhz_BUFG | pc_inst/mem[83][31]_i_2_0[0]      | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_4_1[0]   | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem[51][31]_i_2_2[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[4][31]_i_2_2[0]       | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem[96][31]_i_2_0[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_4[0]   | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[83][31]_i_3_0[0]      | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem[4][31]_i_2_3[0]       | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_6[0]   | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_9[0]   | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_10[0]  | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_0[0]   | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem[75][31]_i_2_0[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[51][31]_i_2_1[0]      | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[87][31]_i_2_0[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_5_1[0]   | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_5[0]   | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_1[0]   | btnU_IBUF                             |                8 |             32 |         4.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_2[0]   | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[68][31]_i_2_0[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[98][31]_i_2_1[0]      | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_4_2[0]   | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_5[0]   | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_6[0]   | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_6_10[0]  | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_7[0]   | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[4][31]_i_2_0[0]       | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[51][31]_i_2_0[0]      | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_2_3[0]       | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_2_1[0]       | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_5_3[0]   | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/mem[96][31]_i_2_1[0]      | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[51][31]_i_2_3[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[88][31]_i_2_0[0]      | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem[8][31]_i_3_0[0]       | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem[98][31]_i_2_0[0]      | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem[75][31]_i_2_1[0]      | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[9][31]_i_2_1[0]   | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_6[0]  | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_13[0] | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_11[0] | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_8[0]  | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_2[0]  | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_5[0]  | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_4[0]  | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[9][31]_i_2_2[0]   | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_12[0] | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_9[0]  | btnU_IBUF                             |                9 |             32 |         3.56 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_0[0]  | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_7[0]  | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[0][31]_i_7_9[0]   | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_1[0]  | btnU_IBUF                             |               10 |             32 |         3.20 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_10[0] | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[9][31]_i_2_0[0]   | btnU_IBUF                             |               11 |             32 |         2.91 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_13[0]           | btnU_IBUF                             |               19 |             32 |         1.68 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_14[0]           | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_10[0]           | btnU_IBUF                             |               15 |             32 |         2.13 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_11[0]           | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_12[0]           | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_28[0]           | btnU_IBUF                             |               21 |             32 |         1.52 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_8[0]            | btnU_IBUF                             |               19 |             32 |         1.68 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_19[0]           | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_25[0]           | btnU_IBUF                             |               18 |             32 |         1.78 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_32[0]           | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_29[0]           | btnU_IBUF                             |               20 |             32 |         1.60 |
+|  clk_1mhz_BUFG | pc_inst/mem_reg[15][31]_i_3_3[0]  | btnU_IBUF                             |               12 |             32 |         2.67 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_5[0]            | btnU_IBUF                             |               21 |             32 |         1.52 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_16[0]           | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_33[0]           | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_24[0]           | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_9[0]            | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_15[0]           | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_27[0]           | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_34[0]           | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_17[0]           | btnU_IBUF                             |               22 |             32 |         1.45 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_20[0]           | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_22[0]           | btnU_IBUF                             |               21 |             32 |         1.52 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_23[0]           | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_21[0]           | btnU_IBUF                             |               16 |             32 |         2.00 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_7[0]            | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_18[0]           | btnU_IBUF                             |               19 |             32 |         1.68 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_30[0]           | btnU_IBUF                             |               22 |             32 |         1.45 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_26[0]           | btnU_IBUF                             |               13 |             32 |         2.46 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_35[0]           | btnU_IBUF                             |               17 |             32 |         1.88 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_6[0]            | btnU_IBUF                             |               14 |             32 |         2.29 |
+|  clk_1mhz_BUFG | pc_inst/pc_reg[9]_31[0]           | btnU_IBUF                             |               19 |             32 |         1.68 |
+|  clk_1mhz_BUFG |                                   | btnU_IBUF                             |               20 |             35 |         1.75 |
++----------------+-----------------------------------+---------------------------------------+------------------+----------------+--------------+
+
+

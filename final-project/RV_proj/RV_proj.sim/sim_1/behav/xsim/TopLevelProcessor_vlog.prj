@@ -1,0 +1,25 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../../riscv_project/src/ALU.v" \
+"../../../../../riscv_project/src/ALUControl.v" \
+"../../../../../riscv_project/src/AddressDecoder.v" \
+"../../../../../riscv_project/src/DataMemory.v" \
+"../../../../../riscv_project/src/MainControl.v" \
+"../../../../../riscv_project/src/ProgramCounter.v" \
+"../../../../../riscv_project/src/RegisterFile.v" \
+"../../../../../riscv_project/src/branchAdder.v" \
+"../../../../../riscv_project/src/clock_divider.v" \
+"../../../../../riscv_project/src/debouncer.v" \
+"../../../../../riscv_project/src/immGen.v" \
+"../../../../../riscv_project/src/instructionMemory.v" \
+"../../../../../riscv_project/src/led_interface.v" \
+"../../../../../riscv_project/src/mux2.v" \
+"../../../../../riscv_project/src/pcAdder.v" \
+"../../../../../riscv_project/src/switch_interface.v" \
+"../../../../../riscv_project/src/TopLevelProcessor.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

@@ -1,0 +1,33 @@
+#-----------------------------------------------------------
+# Vivado v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:49 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Wed Nov 25 19:34:34 2026
+# Process ID: 7832
+# Current directory: C:/Users/Zubi/Desktop/CA project/RV_proj
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent13616 C:\Users\Zubi\Desktop\CA project\RV_proj\RV_proj.xpr
+# Log file: C:/Users/Zubi/Desktop/CA project/RV_proj/vivado.log
+# Journal file: C:/Users/Zubi/Desktop/CA project/RV_proj\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project {C:/Users/Zubi/Desktop/CA project/RV_proj/RV_proj.xpr}
+Scanning sources...
+Finished scanning sources
+WARNING: [filemgmt 56-3] Default IP Output Path : Could not find the directory 'C:/Users/Zubi/Desktop/CA project/RV_proj/RV_proj.srcs/sources_1'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2020.1/data/ip'.
+open_project: Time (s): cpu = 00:00:19 ; elapsed = 00:00:06 . Memory (MB): peak = 1013.168 ; gain = 0.000
+import_files -norecurse {{C:/Users/Zubi/Desktop/CA project/riscv_project/src/MainControl.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/TopLevelProcessor.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/debouncer.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/immGen.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/instructionMemory.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/switch_interface.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/ProgramCounter.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/pcAdder.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/ALUControl.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/DataMemory.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/clock_divider.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/led_interface.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/mux2.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/branchAdder.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/RegisterFile.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/AddressDecoder.v} {C:/Users/Zubi/Desktop/CA project/riscv_project/src/ALU.v}}
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+add_files -fileset constrs_1 -norecurse {{C:/Users/Zubi/Desktop/CA project/riscv_project/constraints/Basys3.xdc}}
+import_files -fileset constrs_1 {{C:/Users/Zubi/Desktop/CA project/riscv_project/constraints/Basys3.xdc}}
+set_property target_constrs_file {C:/Users/Zubi/Desktop/CA project/RV_proj/RV_proj.srcs/constrs_1/imports/constraints/Basys3.xdc} [current_fileset -constrset]
+launch_runs impl_1 -to_step write_bitstream -jobs 12
+[Wed Nov 25 19:40:50 2026] Launched synth_1...
+Run output will be captured here: C:/Users/Zubi/Desktop/CA project/RV_proj/RV_proj.runs/synth_1/runme.log
+[Wed Nov 25 19:40:50 2026] Launched impl_1...
+Run output will be captured here: C:/Users/Zubi/Desktop/CA project/RV_proj/RV_proj.runs/impl_1/runme.log
+exit
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 25 20:13:01 2026...
